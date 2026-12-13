@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100d1c">
+  <title>Shards of the Hollow — Dungeon Run</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Shards of the Hollow home"><span class="brand-mark">✦</span><span>HOLLOW<span class="brand-lite"> / RUN 01</span></span></a>
+      <div class="top-meta"><span class="live-dot"></span><span id="statusText">DUNGEON // FLOOR 01</span><span class="meta-divider"></span><span class="level-label">ASHEN CATACOMBS</span></div>
+      <button class="icon-btn" id="soundBtn" aria-label="Toggle sound" title="Sound on/off">♫</button>
+    </header>
+    <section class="game-stage" aria-label="Dungeon side-scroller game">
+      <canvas id="game" width="960" height="540" aria-label="Game canvas"></canvas>
+      <div class="vignette"></div>
+      <div class="hud">
+        <div class="hero-card"><div class="portrait">✦</div><div class="hero-info"><span class="micro-label">WAYFARER</span><strong>RUNE <span class="level-tag">LV. 03</span></strong><div class="health-track"><i id="healthFill"></i></div></div></div>
+        <div class="currency-row"><div class="currency gold"><span class="coin-icon">◉</span><span id="goldCount">000</span><small>GOLD</small></div><div class="currency core"><span class="core-icon">◆</span><span id="coreCount">00</span><small>CORES</small></div></div>
+        <div class="room-card"><span class="room-symbol">⌖</span><div><span class="micro-label">DEPTH</span><strong id="roomLabel">01 <em>/ 04</em></strong></div></div>
+        <button class="pause-btn" id="pauseBtn" aria-label="Pause game">Ⅱ</button>
+      </div>
+      <div class="boss-bar" id="bossBar"><div class="boss-title"><span>☠</span> THE WARDEN <small>ELITE</small></div><div class="boss-track"><i id="bossFill"></i></div></div>
+      <div class="toast" id="toast"></div>
+      <div class="overlay intro-overlay" id="introOverlay">
+        <div class="intro-card"><div class="intro-kicker"><span>✦</span> A RUNEBOUND TALE</div><h1>SHARDS OF<br><span>THE HOLLOW</span></h1><p>Descend into the Ashen Catacombs.<br>Take the relic. Make it out alive.</p><div class="intro-rewards"><span>◉ <b>GOLD</b> <small>upgrade fuel</small></span><i></i><span>◆ <b>CORES</b> <small>rare drops</small></span></div><button class="primary-btn" id="startBtn">ENTER THE DUNGEON <span>→</span></button><div class="control-hint"><span>← →</span> MOVE <span class="key">SPACE</span> JUMP <span class="key">J</span> SLASH <span class="key">K</span> DASH</div></div>
+      </div>
+      <div class="overlay result-overlay hidden" id="resultOverlay"><div class="result-card"><div class="result-emblem" id="resultEmblem">✦</div><div class="intro-kicker" id="resultKicker">RUN COMPLETE</div><h2 id="resultTitle">THE HOLLOW<br><span>REMEMBERS</span></h2><p id="resultCopy">Your legend grows in the dark.</p><div class="result-stats"><div><small>GOLD FOUND</small><b id="resultGold">0</b></div><div><small>CORES FOUND</small><b id="resultCores">0</b></div><div><small>FOES FELLED</small><b id="resultKills">0</b></div></div><button class="primary-btn" id="againBtn">RUN IT BACK <span>↻</span></button></div></div>
+      <div class="bottom-hint"><span class="hint-key">J</span> SLASH <span class="hint-key">K</span> DASH <span class="hint-sep">·</span> FIND THE EXIT <span class="exit-gem">◆</span></div>
+      <div class="touch-controls" aria-label="Touch controls"><div class="touch-move"><button data-action="left" aria-label="Move left">‹</button><button data-action="right" aria-label="Move right">›</button></div><div class="touch-actions"><button class="jump-touch" data-action="jump" aria-label="Jump">↑</button><button class="dash-touch" data-action="dash" aria-label="Dash">⌁</button><button class="attack-touch" data-action="attack" aria-label="Attack">⚔</button></div></div>
+    </section>
+    <footer class="footbar"><span><i class="footer-dot"></i> <b>LIVE DEPTH</b> <span id="footerDepth">THE ASHEN CATACOMBS</span></span><span class="foot-right">A SMALL TALE OF STEEL & SOULS <span>✦</span></span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
