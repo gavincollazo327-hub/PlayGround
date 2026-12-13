@@ -4,9 +4,24 @@
   const W=960,H=540,LEVEL=3520,FLOOR=468,$=id=>document.getElementById(id);
   const ui={health:$('healthFill'),gold:$('goldCount'),cores:$('coreCount'),room:$('roomLabel'),boss:$('bossBar'),bossFill:$('bossFill'),toast:$('toast'),status:$('statusText'),depth:$('footerDepth')};
   let state='intro',camera=0,tick=0,toastTimer=0,soundOn=true,gold=0,cores=0,kills=0,shake=0;
+  const classes={
+    Archer:{icon:'➶',name:'ARCHER',desc:'Swift shots • long range • low armor',hp:82,damage:1,range:150,cooldown:24,dash:10,dashCd:52,color:'#b6d6ff',weapon:'arrow'},
+    Gunner:{icon:'⌁',name:'GUNNER',desc:'Rapid fire • steady range • medium armor',hp:92,damage:1,range:140,cooldown:18,dash:9,dashCd:56,color:'#ffc680',weapon:'bullet'},
+    'Greatsword Knight':{icon:'†',name:'GREATSWORD KNIGHT',desc:'Heavy blows • close range • high armor',hp:120,damage:2,range:76,cooldown:38,dash:8,dashCd:68,color:'#d8c5ff',weapon:'greatsword'},
+    Assassin:{icon:'◆',name:'ASSASSIN',desc:'Fast strikes • critical reach • glass armor',hp:78,damage:1,range:58,cooldown:16,dash:13,dashCd:48,color:'#a4f1dc',weapon:'dagger'},
+    'Scythe-Wielder':{icon:'☽',name:'SCYTHE-WIELDER',desc:'Sweeping arcs • wide range • medium armor',hp:96,damage:2,range:92,cooldown:34,dash:9,dashCd:60,color:'#cda0ff',weapon:'scythe'},
+    'Dual-Wielder':{icon:'⚔',name:'DUAL-WIELDER',desc:'Double hits • fast chain • medium armor',hp:88,damage:1,range:64,cooldown:20,dash:11,dashCd:50,color:'#ff9fc7',weapon:'dual'},
+    Guardian:{icon:'⬟',name:'GUARDIAN',desc:'Shield guard • short range • maximum armor',hp:138,damage:1,range:62,cooldown:30,dash:7,dashCd:72,color:'#86d8ba',weapon:'shield'},
+    Brawler:{icon:'拳',name:'BRAWLER',desc:'Heavy fists • burst damage • high armor',hp:112,damage:2,range:54,cooldown:32,dash:10,dashCd:58,color:'#ff9a82',weapon:'fist'}
+  };
+  let selectedClass='Archer',playerClass=classes[selectedClass];
   const keys=Object.create(null),pressed=Object.create(null),touch=Object.create(null);
   const platforms=[{x:0,y:FLOOR,w:590,h:100},{x:650,y:FLOOR,w:470,h:100},{x:1190,y:FLOOR,w:600,h:100},{x:1855,y:FLOOR,w:505,h:100},{x:2420,y:FLOOR,w:480,h:100},{x:2960,y:FLOOR,w:560,h:100},{x:250,y:370,w:145,h:18},{x:480,y:315,w:125,h:18},{x:735,y:380,w:150,h:18},{x:960,y:330,w:155,h:18},{x:1295,y:370,w:150,h:18},{x:1535,y:310,w:165,h:18},{x:1900,y:365,w:150,h:18},{x:2140,y:315,w:160,h:18},{x:2490,y:365,w:140,h:18},{x:2725,y:310,w:160,h:18},{x:3095,y:365,w:145,h:18}];
   let player,enemies,loot,particles,boss,exit;
+  const classPicker=$('classPicker');
+  function selectClass(key){selectedClass=key;playerClass=classes[key];$('selectedClassName').textContent=playerClass.name;$('selectedClassDesc').textContent=playerClass.desc;document.querySelectorAll('.class-option').forEach(b=>b.classList.toggle('selected',b.dataset.class===key))}
+  Object.keys(classes).forEach(key=>{const c=classes[key],b=document.createElement('button');b.type='button';b.className='class-option';b.dataset.class=key;b.innerHTML=`<span>${c.icon}</span><b>${c.name}</b>`;b.addEventListener('click',()=>selectClass(key));classPicker.appendChild(b)});
+  selectClass('Archer');
   function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)}
   new ResizeObserver(resize).observe(canvas);resize();
   function makeEnemy(x,type,dir){return{x,y:FLOOR-(type==='wisp'?48:31),w:type==='wisp'?28:36,h:type==='wisp'?36:25,type,dir,base:x,range:74,phase:Math.random()*6,hit:0,alive:true,hp:type==='wisp'?2:1}}
