@@ -25,6 +25,7 @@
   };
   let selectedClass='Archer',playerClass=classes[selectedClass];
   const keys=Object.create(null),pressed=Object.create(null),touch=Object.create(null);
+  let gyroEnabled=false,gyroCalibrated=false,gyroBaseline=null,gyroTilt=null;
   const obstacles=[
     {kind:'rock',x:330,y:205,w:74,h:46},
     {kind:'tree',x:610,y:155,w:50,h:66},
@@ -72,8 +73,12 @@
   $('againBtn').addEventListener('click',chooseNextDungeon);$('hubBtn').addEventListener('click',returnToHub);$('pauseBtn').addEventListener('click',togglePause);$('soundBtn').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'♫':'♩';showToast(soundOn?'SOUND ON':'SOUND OFF')});
   const keyMap={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',KeyS:'down',ArrowDown:'down',KeyK:'dash',Space:'dash'};
   window.addEventListener('keydown',e=>{const a=keyMap[e.code];if(a){e.preventDefault();if(!keys[a])pressed[a]=true;keys[a]=true}if(e.code==='Escape'||e.code==='KeyP'){if(state==='playing'||state==='paused')togglePause()}if(state==='intro'&&e.code==='Enter'&&dungeonDeck.length)start(0)});window.addEventListener('keyup',e=>{let a=keyMap[e.code];if(a)keys[a]=false});
-  document.querySelectorAll('.touch-controls button').forEach(b=>{let a=b.dataset.action;const down=e=>{e.preventDefault();touch[a]=true;if(a==='dash')pressed[a]=true},up=e=>{e.preventDefault();touch[a]=false};b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up)});
-  function held(a){return!!(keys[a]||touch[a])}function tapped(a){let v=!!pressed[a];pressed[a]=false;return v}
+  function orientationAxes(event){let x=event.gamma,y=event.beta;if(!Number.isFinite(x)||!Number.isFinite(y))return null;const angle=((window.screen?.orientation?.angle??window.orientation??0)%360+360)%360;if(angle>=45&&angle<135)[x,y]=[y,-x];else if(angle>=135&&angle<225)[x,y]=[-x,-y];else if(angle>=225&&angle<315)[x,y]=[-y,x];return{x,y}}
+  function readOrientation(event){if(!gyroEnabled)return;const axes=orientationAxes(event);if(!axes)return;gyroTilt=axes;if(!gyroCalibrated){gyroBaseline=axes;gyroCalibrated=true;$('gyroStatus').textContent='READY · TILT TO MOVE'}}
+  $('gyroBtn').addEventListener('click',async()=>{if(gyroEnabled){if(gyroTilt){gyroBaseline={...gyroTilt};gyroCalibrated=true;$('gyroStatus').textContent='CALIBRATED · TILT TO MOVE'}else $('gyroStatus').textContent='WAITING FOR DEVICE SENSOR…';return}if(!('DeviceOrientationEvent'in window)){$('gyroStatus').textContent='GYRO UNAVAILABLE · USE WASD';return}try{if(typeof DeviceOrientationEvent.requestPermission==='function'){const permission=await DeviceOrientationEvent.requestPermission();if(permission!=='granted')throw new Error('Permission denied')}gyroEnabled=true;window.addEventListener('deviceorientation',readOrientation,{passive:true});$('gyroBtn').textContent='CALIBRATE GYRO';$('gyroStatus').textContent='HOLD STILL TO CALIBRATE…'}catch(error){$('gyroStatus').textContent='GYRO BLOCKED · USE WASD'}});
+  const dashButton=document.querySelector('.dash-touch');const dashDown=e=>{e.preventDefault();touch.dash=true;pressed.dash=true},dashUp=e=>{e.preventDefault();touch.dash=false};dashButton.addEventListener('pointerdown',dashDown);dashButton.addEventListener('pointerup',dashUp);dashButton.addEventListener('pointercancel',dashUp);dashButton.addEventListener('pointerleave',dashUp);
+  function movementVector(){let x=(keys.right?1:0)-(keys.left?1:0),y=(keys.down?1:0)-(keys.up?1:0);if(gyroEnabled&&gyroCalibrated&&gyroTilt&&gyroBaseline){const axis=value=>Math.sign(value)*Math.min(1,Math.max(0,(Math.abs(value)-4)/20));x+=axis(gyroTilt.x-gyroBaseline.x);y+=axis(gyroTilt.y-gyroBaseline.y)}const length=Math.hypot(x,y);if(length>1){x/=length;y/=length}return{x,y}}
+  function tapped(a){let v=!!pressed[a];pressed[a]=false;return v}
   function rects(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
   function circleContains(x,y,r=ARENA.r){return Math.hypot(x-ARENA.cx,y-ARENA.cy)<=r}
   function lineHitsObstacle(ax,ay,bx,by){const dx=bx-ax,dy=by-ay,len=Math.hypot(dx,dy)||1;for(const o of obstacles){for(let t=0;t<=1;t+=4/len){let x=ax+dx*t,y=ay+dy*t;if(x>=o.x&&x<=o.x+o.w&&y>=o.y&&y<=o.y+o.h)return true}}return false}
@@ -100,7 +105,7 @@
   function update(){
     if(state!=='playing')return;tick++;const p=player;
     p.anim+=Math.abs(p.vx)+Math.abs(p.vy)*.08+.02;if(p.attackCd>0)p.attackCd--;if(p.attack>0)p.attack--;if(p.invuln>0)p.invuln--;if(p.dashCd>0)p.dashCd--;if(p.dash>0)p.dash--;boss.hitFlash=Math.max(0,boss.hitFlash-1);
-    let lx=(held('right')?1:0)-(held('left')?1:0),ly=(held('down')?1:0)-(held('up')?1:0),len=Math.hypot(lx,ly)||1;lx/=len;ly/=len;
+    let {x:lx,y:ly}=movementVector();
     if(lx||ly){p.face=lx<0?-1:1;p.vx+=lx*.48;p.vy+=ly*.48}else{p.vx*=.82;p.vy*=.82}
     p.vx=Math.max(-3.7,Math.min(3.7,p.vx));p.vy=Math.max(-3.7,Math.min(3.7,p.vy));
     if(tapped('dash')&&p.dashCd<=0){const dx=lx||(!ly?p.face:0),dy=ly,mag=Math.hypot(dx,dy)||1;p.dash=12;p.dashCd=playerClass.dashCd;p.dashVx=dx/mag*playerClass.dash;p.dashVy=dy/mag*playerClass.dash;p.invuln=Math.max(p.invuln,14);burst(p.x+p.w/2,p.y+p.h/2,playerClass.color,7)}
