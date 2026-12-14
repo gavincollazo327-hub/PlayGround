@@ -17,7 +17,7 @@
       <div class="top-meta"><span class="live-dot"></span><span id="statusText">DUNGEON // FLOOR 01</span><span class="meta-divider"></span><span class="level-label">ASHEN CATACOMBS</span></div>
       <button class="icon-btn" id="soundBtn" aria-label="Toggle sound" title="Sound on/off">♫</button>
     </header>
-    <section class="game-stage" aria-label="Dungeon side-scroller game">
+    <section class="game-stage" aria-label="Circular arena game">
       <canvas id="game" width="960" height="540" aria-label="Game canvas"></canvas>
       <div class="vignette"></div>
       <div class="hud">
@@ -45,8 +45,8 @@
         </div>
       </div>
       <div class="overlay result-overlay hidden" id="resultOverlay"><div class="result-card"><div class="result-emblem" id="resultEmblem">✦</div><div class="intro-kicker" id="resultKicker">RUN COMPLETE</div><h2 id="resultTitle">THE HOLLOW<br><span>REMEMBERS</span></h2><p id="resultCopy">Your legend grows in the dark.</p><div class="result-stats"><div><small>GOLD FOUND</small><b id="resultGold">0</b></div><div><small>CORES FOUND</small><b id="resultCores">0</b></div><div><small>FOES FELLED</small><b id="resultKills">0</b></div></div><button class="primary-btn" id="againBtn">RUN IT BACK <span>↻</span></button></div></div>
-      <div class="bottom-hint"><span class="hint-key">J</span> SLASH <span class="hint-key">K</span> DASH <span class="hint-sep">·</span> FIND THE EXIT <span class="exit-gem">◆</span></div>
-      <div class="touch-controls" aria-label="Touch controls"><div class="touch-move"><button data-action="left" aria-label="Move left">‹</button><button data-action="right" aria-label="Move right">›</button></div><div class="touch-actions"><button class="jump-touch" data-action="jump" aria-label="Jump">↑</button><button class="dash-touch" data-action="dash" aria-label="Dash">⌁</button><button class="attack-touch" data-action="attack" aria-label="Attack">⚔</button></div></div>
+      <div class="bottom-hint"><span class="hint-key">WASD</span> MOVE <span class="hint-key">K</span> DASH <span class="hint-sep">·</span> ATTACKS AUTO-AIM <span class="exit-gem">◆</span></div>
+      <div class="touch-controls" aria-label="Touch controls"><div class="touch-move"><button data-action="left" aria-label="Move left">‹</button><button data-action="up" aria-label="Move up">‹</button><button data-action="down" aria-label="Move down">›</button><button data-action="right" aria-label="Move right">›</button></div><div class="touch-actions"><button class="dash-touch" data-action="dash" aria-label="Dash">⌁</button></div></div>
     </section>
     <footer class="footbar"><span><i class="footer-dot"></i> <b>LIVE DEPTH</b> <span id="footerDepth">THE ASHEN CATACOMBS</span></span><span class="foot-right">A SMALL TALE OF STEEL & SOULS <span>✦</span></span></footer>
   </main>
