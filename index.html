@@ -14,7 +14,7 @@
   <main class="game-shell">
     <header class="topbar">
       <a class="brand" href="#" aria-label="Shards of the Hollow home"><span class="brand-mark">✦</span><span>HOLLOW<span class="brand-lite"> / RUN 01</span></span></a>
-      <div class="top-meta"><span class="live-dot"></span><span id="statusText">DUNGEON // FLOOR 01</span><span class="meta-divider"></span><span class="level-label">ASHEN CATACOMBS</span></div>
+      <div class="top-meta"><span class="live-dot"></span><span id="statusText">DUNGEON // CIRCULAR ARENA</span><span class="meta-divider"></span><span class="level-label" id="levelLabel">ASHEN CATACOMBS</span></div>
       <button class="icon-btn" id="soundBtn" aria-label="Toggle sound" title="Sound on/off">♫</button>
     </header>
     <section class="game-stage" aria-label="Circular arena game">
@@ -23,7 +23,7 @@
       <div class="hud">
         <div class="hero-card"><div class="portrait">✦</div><div class="hero-info"><span class="micro-label">WAYFARER</span><strong>RUNE <span class="level-tag">LV. 03</span></strong><div class="health-track"><i id="healthFill"></i></div></div></div>
         <div class="currency-row"><div class="currency gold"><span class="coin-icon">◉</span><span id="goldCount">000</span><small>GOLD</small></div><div class="currency core"><span class="core-icon">◆</span><span id="coreCount">00</span><small>CORES</small></div></div>
-        <div class="room-card"><span class="room-symbol">⌖</span><div><span class="micro-label">DEPTH</span><strong id="roomLabel">01 <em>/ 04</em></strong></div></div>
+        <div class="room-card"><span class="room-symbol">⌖</span><div><span class="micro-label">DEPTH</span><strong id="roomLabel">01 <em>/ 01</em></strong></div></div>
         <button class="pause-btn" id="pauseBtn" aria-label="Pause game">Ⅱ</button>
       </div>
       <div class="boss-bar" id="bossBar"><div class="boss-title"><span>☠</span> THE WARDEN <small>ELITE</small></div><div class="boss-track"><i id="bossFill"></i></div></div>
@@ -46,7 +46,7 @@
       </div>
       <div class="overlay result-overlay hidden" id="resultOverlay"><div class="result-card"><div class="result-emblem" id="resultEmblem">✦</div><div class="intro-kicker" id="resultKicker">RUN COMPLETE</div><h2 id="resultTitle">THE HOLLOW<br><span>REMEMBERS</span></h2><p id="resultCopy">Your legend grows in the dark.</p><div class="result-stats"><div><small>GOLD FOUND</small><b id="resultGold">0</b></div><div><small>CORES FOUND</small><b id="resultCores">0</b></div><div><small>FOES FELLED</small><b id="resultKills">0</b></div></div><div class="result-actions"><button class="primary-btn" id="againBtn">NEXT DUNGEON <span>↻</span></button><button class="secondary-btn" id="hubBtn">RETURN TO HUB <span>⌂</span></button></div></div></div>
       <div class="bottom-hint"><span class="hint-key">WASD</span> / GYRO MOVE <span class="hint-key">K</span> DASH <span class="hint-key">1 / 2</span> ABILITIES <span class="hint-sep">·</span> ATTACKS AUTO-AIM <span class="exit-gem">◆</span></div>
-      <div class="touch-controls" aria-label="Touch controls"><div class="touch-gyro"><button class="gyro-toggle" id="gyroBtn" type="button">ENABLE GYRO</button><small id="gyroStatus" aria-live="polite">OFF · KEYBOARD AVAILABLE</small></div><div class="touch-actions"><button class="ability-touch" data-action="ability1" aria-label="Ability 1">1</button><button class="ability-touch" data-action="ability2" aria-label="Ability 2">2</button><button class="dash-touch" data-action="dash" aria-label="Dash">⌁</button></div></div>
+      <div class="touch-controls" aria-label="Touch controls"><div class="touch-move" aria-label="Movement pad"><button class="move-touch move-up" data-action="move_up" aria-label="Move up">▲</button><button class="move-touch move-left" data-action="move_left" aria-label="Move left">◀</button><button class="move-touch move-right" data-action="move_right" aria-label="Move right">▶</button><button class="move-touch move-down" data-action="move_down" aria-label="Move down">▼</button></div><div class="touch-gyro"><button class="gyro-toggle" id="gyroBtn" type="button">ENABLE GYRO</button><small id="gyroStatus" aria-live="polite">OFF · KEYBOARD AVAILABLE</small></div><div class="touch-actions"><button class="ability-touch" data-action="ability1" aria-label="Ability 1">1</button><button class="ability-touch" data-action="ability2" aria-label="Ability 2">2</button><button class="dash-touch" data-action="dash" aria-label="Dash">⌁</button></div></div>
     </section>
     <footer class="footbar"><span><i class="footer-dot"></i> <b>LIVE DEPTH</b> <span id="footerDepth">THE ASHEN CATACOMBS</span></span><span class="foot-right">A SMALL TALE OF STEEL & SOULS <span>✦</span></span></footer>
   </main>

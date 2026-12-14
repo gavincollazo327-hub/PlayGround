@@ -15,3 +15,10 @@
 .touch-actions .ability-touch{width:42px;height:42px;font:700 15px 'DM Mono',monospace;background:#453253d9;border-color:#c5a6e477}
 .touch-actions .dash-touch{background:#291d36d9}
 @media(max-width:700px){.element-picker{margin-top:9px;padding:8px}.element-options{gap:5px}.element-option{min-height:29px;font-size:7px}.touch-actions{gap:6px}.touch-actions .ability-touch{width:38px;height:38px;font-size:13px}}
+
+.touch-move{display:grid;grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px);gap:3px}
+.touch-move .move-touch{width:40px;height:40px;border-radius:9px;font-size:16px}
+.move-up{grid-column:2;grid-row:1}.move-left{grid-column:1;grid-row:2}.move-right{grid-column:3;grid-row:2}.move-down{grid-column:2;grid-row:3}
+.touch-controls{touch-action:none;user-select:none;-webkit-user-select:none}
+@media(max-width:700px){.touch-controls{left:7px;right:7px;bottom:10px;gap:4px}.touch-move{grid-template-columns:repeat(3,29px);grid-template-rows:repeat(3,29px);gap:2px}.touch-move .move-touch{width:29px;height:29px;border-radius:7px;font-size:13px}.touch-actions{gap:3px}.touch-actions .ability-touch{width:32px;height:32px;font-size:12px}.touch-actions .dash-touch{width:34px;height:34px;font-size:20px}.touch-gyro .gyro-toggle{height:32px;padding:0 7px;font-size:7px}.touch-gyro small{display:none}}
+@media(max-width:380px){.touch-gyro{position:absolute;left:50%;bottom:100px;transform:translateX(-50%)}}
